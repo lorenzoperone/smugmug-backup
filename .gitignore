@@ -20,4 +20,5 @@ dist/
 /backup
 /tmp/
 .idea
+.vscode
 metadata_csv_export

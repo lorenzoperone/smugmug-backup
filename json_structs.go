@@ -69,34 +69,6 @@ type album struct {
 	} `json:"Uris"`
 }
 
-// HighlightImageUri returns the URI of the highlight image for this album
-func (a album) HighlightImageUri() string {
-	return a.Uris.HighlightImage.URI
-}
-
-// HighlightImageKey extracts the image key from the highlight image URI
-// URI format: /api/v2/image/{ImageKey}-{version}
-func (a album) HighlightImageKey() string {
-	uri := a.Uris.HighlightImage.URI
-	if uri == "" {
-		return ""
-	}
-	// Extract ImageKey from URI like /api/v2/image/abc123-0
-	// Split by "/" and get the last part (imageKey-version)
-	parts := strings.Split(uri, "/")
-	if len(parts) == 0 {
-		return ""
-	}
-	imageKeyWithVersion := parts[len(parts)-1]
-
-	// Split by "-" and get the first part (imageKey without version)
-	hyphenIndex := strings.LastIndex(imageKeyWithVersion, "-")
-	if hyphenIndex == -1 {
-		return imageKeyWithVersion
-	}
-	return imageKeyWithVersion[:hyphenIndex]
-}
-
 // HighlightNodeId extracts the node ID from the highlight image URI
 // URI format: /api/v2/highlight/node/{NodeId}
 func (a album) HighlightNodeId() string {
@@ -224,25 +196,25 @@ func (a *albumImage) Name() string {
 type highlightNodeResponse struct {
 	Response struct {
 		// Endpoint type and locator info
-		EndpointType    string `json:"EndpointType"`
-		Locator         string `json:"Locator"`
-		LocatorType     string `json:"LocatorType"`
-		Uri             string `json:"Uri"`
-		UriDescription  string `json:"UriDescription"`
-		
+		EndpointType   string `json:"EndpointType"`
+		Locator        string `json:"Locator"`
+		LocatorType    string `json:"LocatorType"`
+		Uri            string `json:"Uri"`
+		UriDescription string `json:"UriDescription"`
+
 		// Full Image object (when API returns complete response)
 		Image struct {
 			ImageKey string `json:"ImageKey"`
 			URI      string `json:"Uri"`
 			FileName string `json:"FileName"`
 		} `json:"Image"`
-		
+
 		// Alternative: HighlightImage reference
 		HighlightImage struct {
 			ImageKey string `json:"ImageKey"`
 			URI      string `json:"Uri"`
 		} `json:"HighlightImage"`
-		
+
 		// URIs for related endpoints
 		Uris struct {
 			Image struct {

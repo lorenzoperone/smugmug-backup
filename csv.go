@@ -169,6 +169,9 @@ func (w *Worker) buildImageMetadata(a albumImage, alb album, folder string, isHi
 }
 
 // writeAlbumToCSV writes album metadata to CSV file
+// NOTE: Each album is processed once per backup run. The CSV file is recreated
+// at the start of each run (see NewWorker), so duplicates cannot occur unless
+// the same album is sent multiple times through the albumCh channel.
 func (w *Worker) writeAlbumToCSV(alb album) {
 	w.csvLock.Lock()
 	defer w.csvLock.Unlock()

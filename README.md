@@ -93,12 +93,12 @@ connection speed. Check the command line logs to see what's going on.
 When `store.write_csv = true` is enabled, two CSV files are created in the backup destination:
 
 ### albums_metadata.csv
-Contains complete album information with 20 fields including:
+Contains complete album information with 19 fields including:
 - `AlbumKey` (unique identifier)
 - Title, Description, Keywords
 - Privacy, SecurityType, ImageCount
 - Dates (Date, LastUpdated, ImagesLastUpdated)
-- WebUri, HighlightImageUri
+- WebUri
 
 ### images_metadata.csv
 Contains complete image/video information with 31 fields including:

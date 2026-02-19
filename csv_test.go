@@ -190,6 +190,87 @@ func Test_writeImagesToCSV(t *testing.T) {
 	}
 }
 
+func Test_writeAlbumToCSV(t *testing.T) {
+	fpath := filepath.Join(t.TempDir(), "albums.csv")
+	if err := createAlbumsMetadataCSV(fpath); err != nil {
+		t.Fatalf("cannot create csv file: %v", err)
+	}
+
+	w := &Worker{
+		cfg: &Conf{
+			albumsMetadataFile: fpath,
+		},
+	}
+
+	alb := album{
+		AlbumKey:        "testAlbum",
+		URLPath:         "/test",
+		Title:           "Test Album",
+		Name:            "Test",
+		NiceName:        "test",
+		Description:     "Test description",
+		Keywords:        "a,b,c",
+		Date:            "2024-01-01T00:00:00Z",
+		LastUpdated:     "2024-01-02T00:00:00Z",
+		ImagesLastUpdated: "2024-01-03T00:00:00Z",
+		ImageCount:      10,
+		Privacy:         "Public",
+		SecurityType:    "Public",
+		SortMethod:      "Date",
+		SortDirection:   "Ascending",
+		WebUri:          "https://example.com/album",
+		AllowDownloads:  true,
+		PasswordHint:    "",
+		Protected:       false,
+	}
+
+	w.writeAlbumToCSV(alb)
+
+	f, err := os.Open(fpath)
+	if err != nil {
+		t.Fatalf("cannot open csv file: %v", err)
+	}
+	defer f.Close()
+
+	// Verify structure
+	reader := csv.NewReader(f)
+
+	// Read header
+	header, err := reader.Read()
+	if err != nil {
+		t.Fatalf("cannot read header: %v", err)
+	}
+
+	// Find AlbumKey column
+	albumKeyIdx := -1
+	for i, col := range header {
+		if col == "AlbumKey" {
+			albumKeyIdx = i
+			break
+		}
+	}
+
+	if albumKeyIdx == -1 {
+		t.Fatalf("AlbumKey column not found in header")
+	}
+
+	// Read and verify row
+	record, err := reader.Read()
+	if err != nil {
+		t.Fatalf("error reading row: %v", err)
+	}
+
+	if record[albumKeyIdx] != "testAlbum" {
+		t.Fatalf("expected AlbumKey to be 'testAlbum', got %s", record[albumKeyIdx])
+	}
+
+	// Verify no more rows
+	_, err = reader.Read()
+	if err != io.EOF {
+		t.Fatalf("expected EOF after first data row, got error: %v", err)
+	}
+}
+
 func lineCounter(t *testing.T, r io.Reader) (int, error) {
 	t.Helper()
 	buf := make([]byte, 32*1024)

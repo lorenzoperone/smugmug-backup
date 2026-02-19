@@ -34,7 +34,7 @@ Complete image/video metadata:
 3. **Cover image identification** - `IsHighlight` field correctly marks the album cover image by calling SmugMug API `/api/v2/highlight/node/{nodeId}`
 4. **Complete data portability** - Perfect for users migrating from SmugMug or creating comprehensive local archives
 5. **Expanded data structures**:
-   - `album` struct: 3 → 20 fields (captures all API data)
+   - `album` struct: 3 → 19 fields (captures all API data)
    - `albumImage` struct: 18 → 38 fields (complete metadata)
 
 ### Additional Improvements

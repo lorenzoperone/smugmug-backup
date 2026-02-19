@@ -12,9 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Complete SmugMug data export with two separate CSV files**:
   - `albums_metadata.csv`: Complete album information with 19 fields including AlbumKey, Title, Description, Keywords, Privacy, SecurityType, ImageCount, dates, WebUri, and more
   - `images_metadata.csv`: Complete image/video metadata with 32 fields including filename, title, caption, format, dimensions, GPS coordinates (Latitude, Longitude, Altitude), dates, and all technical metadata
-- Album metadata propagation to image records (AlbumTitle, AlbumDescription, AlbumKeywords, AlbumCreated, AlbumLastUpdated)
 - `IsHighlight` field in images CSV to identify album cover images by calling SmugMug API `/api/v2/highlight/node/{nodeId}`
-- Extended `album` struct with 17 new fields to capture all available SmugMug API data (AlbumKey, Title, Privacy, ImageCount, WebUri, HighlightImage, etc.)
+- Extended `album` struct with 16 new fields to capture all available SmugMug API data (AlbumKey, Title, Privacy, ImageCount, WebUri, HighlightImage, etc.)
 - Extended `albumImage` struct with 20 new fields (Title, Format, Width, Height, Size, Hidden, Watermarked, Collectable, etc.)
 - Comprehensive test coverage for dual-CSV system and highlight image detection
 
